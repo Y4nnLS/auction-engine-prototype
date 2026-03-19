@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Auction Engine WS Live Client</title>
+    <link rel="stylesheet" href="./ws-client-manual.css" />
+  </head>
+  <body>
+    <h1>Auction Engine WS Live Client</h1>
+
+    <div class="layout">
+      <div>
+        <div class="card">
+          <h2>Configuração geral</h2>
+
+          <div class="field">
+            <label for="auctionId">Auction ID</label>
+            <input id="auctionId" value="auc-1001" />
+          </div>
+
+          <div class="field">
+            <label for="dealerId">Dealer ID</label>
+            <input id="dealerId" value="dealer-01" />
+          </div>
+
+          <div class="field">
+            <label for="auctionIdsInput">Auction IDs (CSV)</label>
+            <input id="auctionIdsInput" value="auc-1001,auc-1002" />
+          </div>
+
+          <div class="field">
+            <label for="dealerIdsInput">Dealer IDs (CSV)</label>
+            <input id="dealerIdsInput" value="dealer-01,dealer-02" />
+          </div>
+
+          <div class="field">
+            <label for="simultaneousDelayMs">Atraso do disparo simultâneo (ms)</label>
+            <input id="simultaneousDelayMs" type="number" value="1000" />
+          </div>
+
+          <div class="row">
+            <button onclick="connectAll()">Connect A + B</button>
+            <button onclick="subscribeAuction('A')">Subscribe auction A</button>
+            <button onclick="subscribeAuction('B')">Subscribe auction B</button>
+            <button onclick="clearAllLogs()">Limpar logs</button>
+            <button onclick="renderAll()">Re-render manual</button>
+            <button onclick="refreshDebugFrame()">Atualizar debug HTTP</button>
+          </div>
+
+          <div class="small">
+            Antes de cada cenário, resete o leilão. O painel HTTP usa iframe e o painel ao vivo usa WebSocket.
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px">
+          <h2>Cenários de teste</h2>
+
+          <div class="row">
+            <button class="scenario-button" onclick="scenarioValidBidA()">1. Bid válido A</button>
+            <button class="scenario-button" onclick="scenarioInvalidIncrementB()">2. Incremento inválido B</button>
+            <button class="scenario-button" onclick="scenarioRaceSameValue()">3. Corrida mesmo valor</button>
+            <button class="scenario-button" onclick="scenarioRaceDifferentValues()">4. Corrida valores diferentes</button>
+            <button class="scenario-button" onclick="scenarioReplayIdempotentA()">5. Replay idempotente A</button>
+            <button class="scenario-button" onclick="scenarioSubscribeAuctionArrayA()">6. Subscribe auctions[] A</button>
+            <button class="scenario-button" onclick="scenarioSubscribeDealerB()">7. Subscribe dealer B</button>
+            <button class="scenario-button" onclick="scenarioSubscribeDealerArrayB()">8. Subscribe dealers[] B</button>
+            <button class="scenario-button" onclick="scenarioUnsubscribeAuctionA()">9. Unsubscribe auction A</button>
+            <button class="scenario-button" onclick="scenarioUnsubscribeDealerB()">10. Unsubscribe dealer B</button>
+            <button class="scenario-button" onclick="scenarioUnsubscribeAuctionArrayA()">11. Unsubscribe auctions[] A</button>
+            <button class="scenario-button" onclick="scenarioUnsubscribeDealerArrayB()">12. Unsubscribe dealers[] B</button>
+            <button class="scenario-button" onclick="scenarioSubscribeUnsubscribeRoundtripA()">13. Subscribe → Unsub → recheck A</button>
+            <button class="scenario-button" onclick="scenarioSetMaxBidA()">14. setMaxBid A</button>
+            <button class="scenario-button" onclick="scenarioIncreaseMaxBidA()">15. aumentar teto A</button>
+            <button class="scenario-button" onclick="scenarioDecreaseMaxBidA()">16. diminuir teto A</button>
+            <button class="scenario-button" onclick="scenarioCancelMaxBidA()">17. cancelMaxBid A</button>
+            <button class="scenario-button" onclick="scenarioAutoBidARespondsToB()">18. auto-bid A reage ao bid B</button>
+            <button class="scenario-button" onclick="scenarioTwoAutoBids()">19. disputa entre dois auto-bids</button>
+            <button class="scenario-button" onclick="scenarioCloseAuction()">20. closeAuction</button>
+            <button class="scenario-button" onclick="scenarioBidAfterClosed()">21. bid após CLOSED</button>
+            <button class="scenario-button" onclick="scenarioOpenAuction()">22. openAuction</button>
+          </div>
+
+          <div id="scenarioPlan" class="json-box medium"></div>
+        </div>
+
+        <div class="users" style="margin-top: 16px">
+          <div class="card">
+            <h2>Usuário A</h2>
+
+            <div class="field">
+              <label for="connectionIdA">Connection ID</label>
+              <input id="connectionIdA" value="conn-manual-a" />
+            </div>
+
+            <div class="field">
+              <label for="bidderIdA">Bidder ID</label>
+              <input id="bidderIdA" value="u_bidder_1" />
+            </div>
+
+            <div class="field">
+              <label for="bidAmountA">Bid Amount</label>
+              <input id="bidAmountA" type="number" value="10100" />
+            </div>
+
+            <div class="field">
+              <label for="maxBidAmountA">Max Bid Amount</label>
+              <input id="maxBidAmountA" type="number" value="15000" />
+            </div>
+
+            <div class="row">
+              <button onclick="connectSocket('A')">Connect A</button>
+              <button onclick="subscribeAuction('A')">Subscribe auction A</button>
+              <button onclick="subscribeAuctions('A')">Subscribe auctions[] A</button>
+              <button onclick="subscribeDealer('A')">Subscribe dealer A</button>
+              <button onclick="subscribeDealers('A')">Subscribe dealers[] A</button>
+            </div>
+            <div class="row">
+              <button onclick="unsubscribeAuction('A')">Unsubscribe auction A</button>
+              <button onclick="unsubscribeAuctions('A')">Unsubscribe auctions[] A</button>
+              <button onclick="unsubscribeDealer('A')">Unsubscribe dealer A</button>
+              <button onclick="unsubscribeDealers('A')">Unsubscribe dealers[] A</button>
+            </div>
+            <div class="row">
+              <button onclick="placeBid('A')">Place Bid A</button>
+              <button onclick="setMaxBid('A')">Set Max Bid A</button>
+              <button onclick="cancelMaxBid('A')">Cancel Max Bid A</button>
+            </div>
+
+            <div id="statusA" class="small"></div>
+            <div id="logA" class="log"></div>
+          </div>
+
+          <div class="card">
+            <h2>Usuário B</h2>
+
+            <div class="field">
+              <label for="connectionIdB">Connection ID</label>
+              <input id="connectionIdB" value="conn-manual-b" />
+            </div>
+
+            <div class="field">
+              <label for="bidderIdB">Bidder ID</label>
+              <input id="bidderIdB" value="u_bidder_2" />
+            </div>
+
+            <div class="field">
+              <label for="bidAmountB">Bid Amount</label>
+              <input id="bidAmountB" type="number" value="10200" />
+            </div>
+
+            <div class="field">
+              <label for="maxBidAmountB">Max Bid Amount</label>
+              <input id="maxBidAmountB" type="number" value="16000" />
+            </div>
+
+            <div class="row">
+              <button onclick="connectSocket('B')">Connect B</button>
+              <button onclick="subscribeAuction('B')">Subscribe auction B</button>
+              <button onclick="subscribeAuctions('B')">Subscribe auctions[] B</button>
+              <button onclick="subscribeDealer('B')">Subscribe dealer B</button>
+              <button onclick="subscribeDealers('B')">Subscribe dealers[] B</button>
+            </div>
+            <div class="row">
+              <button onclick="unsubscribeAuction('B')">Unsubscribe auction B</button>
+              <button onclick="unsubscribeAuctions('B')">Unsubscribe auctions[] B</button>
+              <button onclick="unsubscribeDealer('B')">Unsubscribe dealer B</button>
+              <button onclick="unsubscribeDealers('B')">Unsubscribe dealers[] B</button>
+            </div>
+            <div class="row">
+              <button onclick="placeBid('B')">Place Bid B</button>
+              <button onclick="setMaxBid('B')">Set Max Bid B</button>
+              <button onclick="cancelMaxBid('B')">Cancel Max Bid B</button>
+            </div>
+
+            <div id="statusB" class="small"></div>
+            <div id="logB" class="log"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px">
+          <h2>Eventos recebidos</h2>
+          <div id="eventFeed" class="json-box large"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Painel ao vivo (via WebSocket)</h2>
+
+          <div class="row">
+            <button onclick="openAuction()">Open Auction</button>
+            <button onclick="closeAuction()">Close Auction</button>
+            <button onclick="sendSimultaneousBid()">Bids simultâneos</button>
+          </div>
+
+          <div class="grid-3">
+            <div><h3>Estado atual do leilão</h3><div id="auctionStatePanel" class="json-box"></div></div>
+            <div><h3>Última mudança de líder</h3><div id="leaderChangedPanel" class="json-box"></div></div>
+            <div><h3>Último bid aceito</h3><div id="acceptedBidPanel" class="json-box"></div></div>
+            <div><h3>Último bid rejeitado</h3><div id="rejectedBidPanel" class="json-box"></div></div>
+            <div><h3>Último maxBidConfigured</h3><div id="maxBidConfiguredPanel" class="json-box"></div></div>
+            <div><h3>Último maxBidCanceled</h3><div id="maxBidCanceledPanel" class="json-box"></div></div>
+            <div><h3>Último auctionClosed</h3><div id="auctionClosedPanel" class="json-box"></div></div>
+            <div><h3>Cliente A</h3><div id="clientAPanel" class="json-box"></div></div>
+            <div><h3>Cliente B</h3><div id="clientBanel" class="json-box"></div></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px">
+          <h2>Endpoints HTTP de debug</h2>
+
+          <div class="tabs">
+            <button id="debug-tab-auction-state" class="tab-button active" onclick="selectDebugTab('auction-state')">auction-state</button>
+            <button id="debug-tab-bid-log" class="tab-button" onclick="selectDebugTab('bid-log')">bid-log</button>
+            <button id="debug-tab-auto-bids" class="tab-button" onclick="selectDebugTab('auto-bids')">auto-bids</button>
+            <button id="debug-tab-connection-a" class="tab-button" onclick="selectDebugTab('connection-a')">connection A</button>
+            <button id="debug-tab-connection-b" class="tab-button" onclick="selectDebugTab('connection-b')">connection B</button>
+          </div>
+
+          <div id="debugEndpointUrl" class="endpoint-url"></div>
+
+          <div class="row">
+            <button onclick="refreshDebugFrame()">Atualizar guia atual</button>
+            <button onclick="openDebugInNewTab()">Abrir em nova aba</button>
+          </div>
+
+          <iframe id="debugFrame" class="debug-frame"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <script src="./ws-client-manual.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+dist
+**/dist
+.git
+.gitignore
+infra/.terraform
+infra/*.tfstate
+infra/*.tfstate.*
+infra/.terraform.lock.hcl
+coverage
+.vscode
+.DS_Store

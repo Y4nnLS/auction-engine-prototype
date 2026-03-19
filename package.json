@@ -1,0 +1,39 @@
+{
+  "name": "auction-engine-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.28.1",
+  "scripts": {
+    "dev:engine": "pnpm --filter auction-engine dev",
+    "dev:auth": "pnpm --filter auth-mock dev",
+
+    "seed": "pnpm exec tsx scripts/seed-local.ts",
+    "reset": "pnpm exec tsx scripts/reset-local.ts",
+    "smoke": "pnpm exec tsx scripts/smoke-test.ts",
+
+    "create:tables": "pnpm --filter auction-engine create:tables",
+    "reset:tables": "pnpm --filter auction-engine reset:tables",
+
+    "infra:up": "terraform -chdir=infra apply -auto-approve",
+    "infra:down": "terraform -chdir=infra destroy -auto-approve",
+    "infra:plan": "terraform -chdir=infra plan",
+
+    "local:up": "pnpm infra:up",
+    "local:seed": "pnpm seed",
+    "local:reset": "pnpm reset:tables && pnpm seed",
+    "local:recreate": "pnpm infra:down && pnpm infra:up && pnpm seed",
+    "local:smoke": "pnpm smoke",
+
+    "test:engine": "vitest run tests/e2e --reporter=verbose",
+    "test:engine:watch": "vitest tests/e2e"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/ws": "^8.18.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "5.4.14",
+    "vitest": "2.1.9",
+    "ws": "^8.19.0"
+  }
+}
