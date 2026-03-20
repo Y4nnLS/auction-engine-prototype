@@ -501,7 +501,7 @@ function closeAuction() {
   );
 }
 
-function sendSimultaneousBid() {
+function sendSimultaneousBid(sameBidAmount) {
   const delayMs = Number(document.getElementById("simultaneousDelayMs").value);
 
   if (!sockets.A || sockets.A.readyState !== WebSocket.OPEN) {
@@ -529,7 +529,7 @@ function sendSimultaneousBid() {
           auctionId,
           bidAmount: bidAmountA,
           timestamp: timestampBase,
-          token: buildDemoToken("A"),
+          token: liveState.clients["A"].token,
         },
       },
       `simultaneous placeBid -> ${auctionId} / ${bidAmountA} / ts=${timestampBase}`,
@@ -541,9 +541,9 @@ function sendSimultaneousBid() {
         action: "placeBid",
         data: {
           auctionId,
-          bidAmount: bidAmountB,
+          bidAmount: sameBidAmount ? bidAmountA : bidAmountB,
           timestamp: timestampBase + 1,
-          token: buildDemoToken("B"),
+          token: liveState.clients["B"].token,
         },
       },
       `simultaneous placeBid -> ${auctionId} / ${bidAmountB} / ts=${timestampBase + 1}`,
@@ -584,7 +584,7 @@ function scenarioRaceSameValue() {
     "Ação: A e B enviam 10100 quase ao mesmo tempo.",
     "Esperado: apenas um aceita; o outro rejeita.",
   ]);
-  sendSimultaneousBid();
+  sendSimultaneousBid(true);
 }
 
 function scenarioRaceDifferentValues() {
@@ -595,7 +595,7 @@ function scenarioRaceDifferentValues() {
     "Ação: A envia 10100 e B envia 10200.",
     "Esperado: 10100 pode entrar primeiro, mas 10200 deve ser aceito no retry e virar líder final.",
   ]);
-  sendSimultaneousBid();
+  sendSimultaneousBid(false);
 }
 
 function scenarioReplayIdempotentA() {

@@ -123,6 +123,9 @@ Configures or updates the auto-bid maximum ceiling for the bidder in the auction
 
 **Response:** `maxBidConfigured` event emitted to all subscribers. The engine starts or restarts the auto-bid loop immediately.
 
+**Possible errors:** `TOKEN_INVALID`, `NOT_AUTHORIZED`, `AUCTION_NOT_FOUND`, 
+`AUCTION_CLOSED`, `INVALID_MAX_BID_AMOUNT` (maxBidAmount zero or negative).
+
 ---
 
 ### `cancelMaxBid`
@@ -139,6 +142,10 @@ Cancels the auto-bid maximum ceiling for the bidder in the auction.
   }
 }
 ```
+
+> If no active ceiling exists for the bidder, `maxBidCanceled` is still emitted 
+> and any running loop is stopped. The operation is always successful if the 
+> auction exists.
 
 **Response:** `maxBidCanceled` event emitted to all subscribers. Any running auto-bid loop is stopped within 100ms.
 
@@ -157,6 +164,7 @@ Opens or reopens an auction. No token required.
   }
 }
 ```
+> `dealerId` is optional. When omitted, the engine defaults to `"dealer-01"`.
 
 **Response:** `snapshot` with `status: "OPEN"` emitted to all subscribers.
 

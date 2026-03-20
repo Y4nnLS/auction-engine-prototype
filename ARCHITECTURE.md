@@ -11,34 +11,34 @@ WebSocket Client
 ┌─────────────────────────────────┐
 │       Auction Engine (Fastify)  │
 │                                 │
-│  ┌─────────────────────────┐   │
-│  │   WebSocket Routes      │   │
-│  │   (server.websocket.    │   │
-│  │    routes.ts)           │   │
-│  └──────────┬──────────────┘   │
-│             │                   │
-│  ┌──────────▼──────────────┐   │
-│  │   Services              │   │
-│  │  - AuthService          │   │
-│  │  - AuthorizationService │   │
-│  │  - SubscriptionService  │   │
-│  │  - BiddingService       │   │
-│  │  - AutoBidService       │   │
-│  │  - AuctionLifecycle     │   │
-│  └──────────┬──────────────┘   │
-│             │                   │
-│  ┌──────────▼──────────────┐   │
-│  │   Repositories          │   │
-│  │  - AuctionState         │   │
-│  │  - BidLog               │   │
-│  │  - ConnectionRegistry   │   │
-│  │  - AutoBidConfig        │   │
-│  └──────────┬──────────────┘   │
-│             │                   │
-│  ┌──────────▼──────────────┐   │
-│  │   InMemorySocketHub     │   │
-│  │   (real-time fan-out)   │   │
-│  └─────────────────────────┘   │
+│   ┌─────────────────────────┐   │
+│   │   WebSocket Routes      │   │
+│   │   (server.websocket.    │   │
+│   │    routes.ts)           │   │
+│   └──────────┬──────────────┘   │
+│              │                  │
+│   ┌──────────▼──────────────┐   │
+│   │   Services              │   │
+│   │  - AuthService          │   │
+│   │  - AuthorizationService │   │
+│   │  - SubscriptionService  │   │
+│   │  - BiddingService       │   │
+│   │  - AutoBidService       │   │
+│   │  - AuctionLifecycle     │   │
+│   └──────────┬──────────────┘   │
+│              │                  │
+│   ┌──────────▼──────────────┐   │
+│   │   Repositories          │   │
+│   │  - AuctionState         │   │
+│   │  - BidLog               │   │
+│   │  - ConnectionRegistry   │   │
+│   │  - AutoBidConfig        │   │
+│   └──────────┬──────────────┘   │
+│              │                  │
+│   ┌──────────▼──────────────┐   │
+│   │   InMemorySocketHub     │   │
+│   │   (real-time fan-out)   │   │
+│   └─────────────────────────┘   │
 └───────────────┬─────────────────┘
                 │
      ┌──────────┴──────────┐

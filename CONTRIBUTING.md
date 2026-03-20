@@ -313,7 +313,7 @@ describe.sequential("Auction Engine | My feature", () => {
 
     // assertion
     const event = await waitForMessage(client, (msg) => msg.type === "bidAccepted");
-    expect(event.payload.bidAmount).toBe(10100);
+    expect(event.bidAmount).toBe(10100);
   });
 });
 ```

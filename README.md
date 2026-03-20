@@ -170,4 +170,4 @@ auction-engine-prototype/
 
 ## Manual test client
 
-Open `apps/auction-engine/src/examples/ws-client-manul.html` in your browser with the stack running to interactively test all scenarios.
+Open `apps/auction-engine/src/examples/ws-client-manual.html` in your browser with the stack running to interactively test all scenarios.
